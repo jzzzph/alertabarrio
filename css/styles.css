@@ -498,3 +498,6 @@ span.chip.chip-on { background: var(--mint); border-color: var(--mint); }
   #create-panel .stepper { margin-top: 0; }
 }
 .report-item .mk { align-self: center; height: 36px; }
+
+/* Aviso de proyecto académico en los formularios de cuenta */
+.academic-note { background: var(--hazard-soft); border-left: 4px solid var(--hazard); border-radius: 8px; padding: .625rem .875rem; font-size: .875rem; margin: .25rem 0 .75rem; }
