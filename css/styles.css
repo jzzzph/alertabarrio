@@ -158,7 +158,8 @@ button { cursor: pointer; }
 .mk-lg { width: 48px; height: 48px; } .mk-lg svg { width: 22px; height: 22px; }
 .mk-incidente { background: var(--incident); color: #fff; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--night); }
 .mk-peligro { background: var(--hazard); color: var(--night); }
-.mk.tri { clip-path: polygon(50% 3%, 99% 95%, 1% 95%); padding-top: 22%; }
+.mk.tri { clip-path: polygon(50% 3%, 99% 95%, 1% 95%); padding-top: 9px; }
+.mk-lg.tri { padding-top: 13px; }
 
 /* Etiquetas */
 .tags { display: flex; flex-wrap: wrap; gap: .375rem; }
