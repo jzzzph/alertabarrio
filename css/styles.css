@@ -496,3 +496,4 @@ span.chip.chip-on { background: var(--mint); border-color: var(--mint); }
   #create-panel .panel-head { padding-top: .75rem; }
   #create-panel .stepper { margin-top: 0; }
 }
+.report-item .mk { align-self: center; height: 36px; }
