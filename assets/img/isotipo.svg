@@ -1,0 +1,6 @@
+<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AlertaBarrio">
+<path d="M60 136 C60 136 12 84 12 54 C12 27.5 33.5 6 60 6 C86.5 6 108 27.5 108 54 C108 84 60 136 60 136 Z" fill="#3F2A73"/>
+<path d="M60 30 L88 54 L82 54 L82 80 Q82 84 78 84 L42 84 Q38 84 38 80 L38 54 L32 54 Z" fill="#A8DDC9" stroke="#A8DDC9" stroke-width="4" stroke-linejoin="round"/>
+<rect x="53" y="62" width="14" height="22" rx="3" fill="#3F2A73"/>
+<circle cx="95" cy="22" r="14" fill="#F28C4B" stroke="#FFFFFF" stroke-width="5"/>
+</svg>

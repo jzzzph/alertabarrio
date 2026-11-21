@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlertaBarrio | Información clara para tu recorrido</title>
+  <meta name="description" content="AlertaBarrio es una plataforma colaborativa para consultar, reportar y confirmar incidentes de seguridad y peligros físicos en los espacios públicos de Lima.">
+  <meta name="theme-color" content="#3F2A73">
+  <link rel="icon" href="assets/img/isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01" /> <path d="M3 12h.01" /> <path d="M3 19h.01" /> <path d="M8 5h13" /> <path d="M8 12h13" /> <path d="M8 19h13" /></symbol>
+<symbol id="i-locate-fixed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="5" y1="12" y2="12" /> <line x1="19" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="5" /> <line x1="12" x2="12" y1="19" y2="22" /> <circle cx="12" cy="12" r="7" /> <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-circle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+<symbol id="i-hand-grab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11.5V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1.4" /> <path d="M14 10V8a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /> <path d="M10 9.9V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v5" /> <path d="M6 14a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /> <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0" /></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol>
+<symbol id="i-message-circle-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></symbol>
+<symbol id="i-lightbulb-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5" /> <path d="m2 2 20 20" /> <path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-circle-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-rectangle-horizontal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2" /></symbol>
+<symbol id="i-traffic-cone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.05 10.966a5 2.5 0 0 1-8.1 0" /> <path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04" /> <path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z" /> <path d="M9.194 6.57a5 2.5 0 0 0 5.61 0" /></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-log-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol>
+<symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></symbol>
+<symbol id="i-footprints" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /> <path d="M16 17h4" /> <path d="M4 13h4" /></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6" /> <path d="M15 6v6" /> <path d="M2 12h19.6" /> <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /> <circle cx="7" cy="18" r="2" /> <path d="M9 18h5" /> <circle cx="16" cy="18" r="2" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-navigation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11" /></symbol>
+</svg>
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+<!-- ============ ENCABEZADO Y NAVEGACIÓN ============ -->
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="#inicio" aria-label="AlertaBarrio, ir al inicio">
+      <img src="assets/img/isotipo.svg" alt="" width="26" height="30">
+      <span><strong>Alerta</strong>Barrio</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#que-reportar">Qué puedes reportar</a></li>
+        <li><a href="#mapa" class="nav-map">Mapa de reportes</a></li>
+        <li><a href="#uso-responsable">Uso responsable</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="nav-actions-mobile" data-guest>
+        <button type="button" class="btn btn-secondary btn-block" data-open="login">Iniciar sesión</button>
+        <button type="button" class="btn btn-primary btn-block" data-open="register">Crear cuenta</button>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary hide-sm" data-open="login" data-guest>Iniciar sesión</button>
+      <button type="button" class="btn btn-primary hide-sm" data-action="create-report">
+        <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Crear reporte
+      </button>
+      <div class="user-menu" data-auth hidden>
+        <button type="button" class="avatar" id="user-menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu-list">
+          <span id="avatar-initials">AT</span><span class="sr-only">Menú de la cuenta</span>
+        </button>
+        <ul class="user-menu-list" id="user-menu-list" hidden>
+          <li class="user-menu-name" id="user-menu-name"></li>
+          <li><button type="button" data-panel="mis-reportes"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Mis reportes</button></li>
+          <li><button type="button" data-panel="mis-recorridos"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg> Mis recorridos</button></li>
+          <li><button type="button" data-panel="alertas"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg> Alertas <span class="badge-count" id="alert-count" hidden>0</span></button></li>
+          <li><button type="button" id="logout-btn"><svg class="ic" aria-hidden="true"><use href="#i-log-out"/></svg> Cerrar sesión</button></li>
+        </ul>
+      </div>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">
+        <svg class="ic ic-24" aria-hidden="true"><use href="#i-menu"/></svg><span class="sr-only">Abrir menú</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+<!-- ============ HERO (HU-01) ============ -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="pill"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg> Plataforma colaborativa para Lima</p>
+      <h1 id="hero-title">Información clara para tu recorrido</h1>
+      <p class="lead">Consulta qué pasó, dónde, cuándo y si sigue vigente antes de caminar por tu zona. Reporta y confirma situaciones junto a tus vecinos.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#mapa" id="cta-start"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg> Comenzar</a>
+        <a class="btn btn-secondary btn-lg" href="#como-funciona">Cómo funciona</a>
+      </div>
+      <p class="hero-note"><svg class="ic" aria-hidden="true"><use href="#i-circle-check"/></svg> Consulta el mapa sin crear una cuenta</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-map">
+        <div class="hero-card">
+          <div class="tags"><span class="tag tag-peligro"><svg class="ic"><use href="#i-triangle-alert"/></svg>Peligro físico</span><span class="tag tag-recent"><svg class="ic"><use href="#i-clock"/></svg>Reciente</span></div>
+          <strong>Poste apagado</strong>
+          <small>3 confirmaciones · hace 2 horas</small>
+        </div>
+        <span class="hm hm-peligro hm-1"><svg><use href="#i-lightbulb-off"/></svg></span>
+        <span class="hm hm-peligro hm-2"><svg><use href="#i-traffic-cone"/></svg></span>
+        <span class="hm hm-incidente hm-3"><svg><use href="#i-wallet"/></svg></span>
+        <span class="hm hm-cluster hm-4">5</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA (HU-02) ============ -->
+<section class="section" id="como-funciona" aria-labelledby="cf-title">
+  <div class="container">
+    <h2 id="cf-title" class="section-title">¿Cómo funciona AlertaBarrio?</h2>
+    <p class="section-sub">Tres acciones simples para mantener informada a tu comunidad.</p>
+    <ol class="steps">
+      <li class="step-card"><span class="step-icon"><svg class="ic ic-24" aria-hidden="true"><use href="#i-map"/></svg></span><span class="step-num" aria-hidden="true">01</span><h3>Consulta</h3><p>Revisa en el mapa los reportes de tu zona con su fecha, hora y estado de vigencia.</p></li>
+      <li class="step-card"><span class="step-icon"><svg class="ic ic-24" aria-hidden="true"><use href="#i-plus"/></svg></span><span class="step-num" aria-hidden="true">02</span><h3>Reporta</h3><p>Registra un incidente de seguridad o un peligro físico en solo tres pasos.</p></li>
+      <li class="step-card"><span class="step-icon"><svg class="ic ic-24" aria-hidden="true"><use href="#i-user-check"/></svg></span><span class="step-num" aria-hidden="true">03</span><h3>Confirma</h3><p>Indica si un peligro sigue presente o si ya fue solucionado para mantener la información al día.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ QUÉ PUEDES REPORTAR (HU-03) ============ -->
+<section class="section section-alt" id="que-reportar" aria-labelledby="qr-title">
+  <div class="container">
+    <h2 id="qr-title" class="section-title">¿Qué puedes reportar?</h2>
+    <p class="section-sub">Distinguimos dos tipos de situaciones para que sepas qué esperar en tu recorrido.</p>
+    <div class="types">
+      <article class="type-card">
+        <header><span class="mk mk-incidente mk-lg" aria-hidden="true"><svg><use href="#i-circle-alert"/></svg></span><h3>Incidentes de seguridad</h3></header>
+        <p>Situaciones ocurridas en un momento determinado. Cada reporte muestra cuándo ocurrió.</p>
+        <ul class="cat-grid">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Robo</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-hand-grab"/></svg>Intento de robo</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Agresión</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-message-circle-warning"/></svg>Acoso</li>
+        </ul>
+        <p class="type-foot"><span class="tag tag-recent"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Reciente</span> Publicado hace menos de 24 horas</p>
+      </article>
+      <article class="type-card">
+        <header><span class="mk mk-peligro mk-lg tri" aria-hidden="true"><svg><use href="#i-triangle-alert"/></svg></span><h3>Peligros físicos</h3></header>
+        <p>Condiciones que pueden seguir presentes. Cada reporte indica si sigue activo o fue solucionado.</p>
+        <ul class="cat-grid cat-peligro">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-lightbulb-off"/></svg>Poste apagado</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-circle-dot"/></svg>Buzón sin tapa</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-rectangle-horizontal"/></svg>Vereda deteriorada</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-traffic-cone"/></svg>Obstáculo u obra</li>
+        </ul>
+        <p class="type-foot"><span class="tag tag-activo">Activo</span><span class="tag tag-porconfirmar">Por confirmar</span><span class="tag tag-solucionado">Solucionado</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAPA DE REPORTES (aplicación) ============ -->
+<section class="map-section" id="mapa" aria-labelledby="map-title">
+  <h2 id="map-title" class="sr-only">Mapa de reportes</h2>
+  <div class="map-app" id="map-app">
+
+    <div class="map-toolbar">
+      <div class="search" role="search">
+        <label for="search-input" class="sr-only">Buscar dirección, calle o zona</label>
+        <svg class="ic search-ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search-input" type="search" placeholder="Buscar dirección o zona" autocomplete="off"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results">
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <div class="chips-row">
+        <button type="button" class="chip" id="btn-filters" aria-haspopup="dialog" aria-controls="filters-panel">
+          <svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg> Filtros <span class="badge-count" id="filter-count" hidden>0</span>
+        </button>
+        <span class="chip chip-on" id="chip-period"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> <span>Últimos 7 días</span></span>
+        <span class="chip chip-on" id="chip-time" hidden><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> <span></span></span>
+        <button type="button" class="chip" id="btn-layers" aria-haspopup="dialog" aria-controls="layers-panel">
+          <svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> Capas
+        </button>
+      </div>
+    </div>
+
+    <div class="guest-banner" id="guest-banner" data-guest role="note">
+      <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
+      <p><strong>Consultas sin cuenta.</strong> Inicia sesión para reportar o confirmar.</p>
+    </div>
+
+    <div class="map-canvas" id="map-canvas" tabindex="0" role="application"
+         aria-label="Mapa ilustrativo de la zona piloto de Jesús María. Usa las flechas para desplazarte, más y menos para acercar o alejar, y Tab para recorrer los reportes. También puedes usar la vista de lista.">
+      <svg id="map-svg" class="map-svg" aria-hidden="true" focusable="false"></svg>
+      <div id="markers" class="markers"></div>
+      <div id="preview" class="preview-card" hidden></div>
+    </div>
+
+    <div class="map-controls">
+      <button type="button" class="ctrl" id="zoom-in" aria-label="Acercar el mapa"><svg class="ic ic-24" aria-hidden="true"><use href="#i-plus"/></svg></button>
+      <button type="button" class="ctrl" id="zoom-out" aria-label="Alejar el mapa"><svg class="ic ic-24" aria-hidden="true"><use href="#i-minus"/></svg></button>
+      <button type="button" class="ctrl" id="btn-locate" aria-label="Centrar en mi ubicación"><svg class="ic ic-24" aria-hidden="true"><use href="#i-locate-fixed"/></svg></button>
+      <button type="button" class="ctrl" id="btn-legend" aria-label="Mostrar leyenda" aria-expanded="true" aria-controls="legend"><svg class="ic ic-24" aria-hidden="true"><use href="#i-info"/></svg></button>
+    </div>
+
+    <div class="map-bottom-left">
+      <button type="button" class="chip chip-float" id="btn-list" aria-controls="list-panel"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Ver como lista</button>
+      <button type="button" class="chip chip-float chip-strong" id="btn-near"><svg class="ic" aria-hidden="true"><use href="#i-navigation"/></svg> Cerca de mí</button>
+    </div>
+
+    <aside class="legend" id="legend" aria-labelledby="legend-title">
+      <div class="legend-head"><h3 id="legend-title">Leyenda</h3>
+        <button type="button" class="icon-btn" id="legend-close" aria-label="Ocultar leyenda"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <ul>
+        <li><span class="lg lg-incidente" aria-hidden="true"></span>Incidente de seguridad (círculo)</li>
+        <li><span class="lg lg-peligro" aria-hidden="true"></span>Peligro físico (triángulo)</li>
+        <li><span class="lg lg-recent" aria-hidden="true"></span>Reciente (menos de 24 h)</li>
+        <li><span class="lg lg-old" aria-hidden="true"></span>Incidente de más de 7 días</li>
+        <li><span class="lg lg-pc" aria-hidden="true"></span>Peligro por confirmar</li>
+        <li><span class="lg lg-sol" aria-hidden="true"></span>Peligro solucionado</li>
+      </ul>
+      <p class="legend-note">Mapa ilustrativo de la zona piloto. Los reportes son aportes de la comunidad.</p>
+    </aside>
+
+    <!-- Panel de filtros (HU-34 a HU-38) -->
+    <div class="panel panel-left" id="filters-panel" role="dialog" aria-modal="false" aria-labelledby="filters-title" hidden>
+      <div class="panel-head"><h3 id="filters-title">Filtros</h3>
+        <button type="button" class="icon-btn" data-close-panel aria-label="Cerrar filtros"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <form class="panel-body" id="filters-form">
+        <fieldset><legend>Tipo de reporte</legend>
+          <label class="check"><input type="checkbox" name="type" value="incidente" checked> Incidentes de seguridad</label>
+          <label class="check"><input type="checkbox" name="type" value="peligro" checked> Peligros físicos</label>
+        </fieldset>
+        <fieldset><legend>Categorías <span class="hint">(puedes elegir varias)</span></legend>
+          <div class="chip-group" id="cat-chips"></div>
+        </fieldset>
+        <fieldset><legend>Fecha de publicación</legend>
+          <label class="radio"><input type="radio" name="period" value="1"> Últimas 24 horas</label>
+          <label class="radio"><input type="radio" name="period" value="7" checked> Últimos 7 días</label>
+          <label class="radio"><input type="radio" name="period" value="30"> Últimos 30 días</label>
+        </fieldset>
+        <fieldset><legend>Horario en que ocurrió</legend>
+          <div class="chip-group">
+            <label class="chip-check"><input type="checkbox" name="slot" value="manana"><span>Mañana</span></label>
+            <label class="chip-check"><input type="checkbox" name="slot" value="tarde"><span>Tarde</span></label>
+            <label class="chip-check"><input type="checkbox" name="slot" value="noche"><span>Noche</span></label>
+            <label class="chip-check"><input type="checkbox" name="slot" value="madrugada"><span>Madrugada</span></label>
+          </div>
+          <p class="hint">Mañana 6:00-11:59 · Tarde 12:00-17:59 · Noche 18:00-23:59 · Madrugada 0:00-5:59</p>
+        </fieldset>
+        <fieldset><legend>Estado de peligros físicos</legend>
+          <label class="check"><input type="checkbox" name="status" value="activo" checked> Activo</label>
+          <label class="check"><input type="checkbox" name="status" value="por_confirmar" checked> Por confirmar</label>
+          <label class="check"><input type="checkbox" name="status" value="solucionado"> Solucionado</label>
+        </fieldset>
+      </form>
+      <div class="panel-foot">
+        <button type="button" class="btn btn-secondary" id="clear-filters">Limpiar filtros</button>
+        <button type="button" class="btn btn-primary" id="apply-filters" data-close-panel>Ver <span id="filter-result-count">0</span> reportes</button>
+      </div>
+    </div>
+
+    <!-- Panel de capas (HU-45) -->
+    <div class="panel panel-layers" id="layers-panel" role="dialog" aria-modal="false" aria-labelledby="layers-title" hidden>
+      <div class="panel-head"><h3 id="layers-title">Capas</h3>
+        <button type="button" class="icon-btn" data-close-panel aria-label="Cerrar capas"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="panel-body">
+        <label class="switch"><input type="checkbox" id="layer-lights" role="switch"><span class="track" aria-hidden="true"></span>
+          <svg class="ic" aria-hidden="true"><use href="#i-lightbulb-off"/></svg> Alumbrado apagado</label>
+        <p class="hint">Muestra solo los postes apagados con estado "Activo" o "Por confirmar".</p>
+        <label class="switch is-disabled"><input type="checkbox" disabled role="switch"><span class="track" aria-hidden="true"></span>
+          <svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> Concentración de reportes <span class="tag tag-soon">Próximamente</span></label>
+      </div>
+    </div>
+
+    <!-- Vista de lista / Cerca de mí (alternativa accesible al mapa, HU-48) -->
+    <div class="panel panel-left" id="list-panel" role="dialog" aria-modal="false" aria-labelledby="list-title" hidden>
+      <div class="panel-head"><h3 id="list-title">Reportes en la vista</h3>
+        <button type="button" class="icon-btn" data-close-panel aria-label="Cerrar lista"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="panel-body">
+        <p class="hint" id="list-sub"></p>
+        <ul class="report-list" id="report-list"></ul>
+      </div>
+    </div>
+
+    <!-- Panel de detalle (HU-14, 27 a 33, 26) -->
+    <div class="panel panel-right" id="detail-panel" role="dialog" aria-modal="false" aria-labelledby="detail-title" hidden>
+      <div class="panel-head">
+        <div class="tags" id="detail-tags"></div>
+        <button type="button" class="icon-btn" data-close-panel aria-label="Cerrar detalle"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="panel-body" id="detail-body"></div>
+    </div>
+
+    <!-- Crear reporte en 3 pasos (HU-20 a HU-23, HU-25) -->
+    <div class="panel panel-left panel-wide" id="create-panel" role="dialog" aria-modal="false" aria-labelledby="create-title" hidden>
+      <div class="panel-head"><h3 id="create-title">Crear reporte</h3>
+        <button type="button" class="icon-btn" data-close-panel aria-label="Cancelar y cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <ol class="stepper" id="stepper" aria-label="Pasos para crear un reporte">
+        <li data-step="1"><span class="dot">1</span><span>Ubicación</span></li>
+        <li data-step="2"><span class="dot">2</span><span>Categoría</span></li>
+        <li data-step="3"><span class="dot">3</span><span>Confirmación</span></li>
+      </ol>
+      <p class="sr-only" aria-live="polite" id="step-status"></p>
+      <form class="panel-body" id="create-form" novalidate>
+        <!-- Paso 1 -->
+        <div class="cstep" data-step="1">
+          <h4>¿Dónde ocurrió o dónde está la situación?</h4>
+          <p class="hint">Usamos tu ubicación actual como punto de partida. Puedes ajustar el marcador haciendo clic en el mapa o con las flechas del teclado cuando el mapa tiene el foco.</p>
+          <button type="button" class="btn btn-secondary btn-block" id="use-location"><svg class="ic" aria-hidden="true"><use href="#i-locate-fixed"/></svg> Usar mi ubicación actual</button>
+          <label for="create-address" class="field-label">Dirección o referencia</label>
+          <input id="create-address" class="field" list="places-list" placeholder="Ej.: Av. Brasil cdra. 12" autocomplete="off" aria-describedby="create-address-err">
+          <datalist id="places-list"></datalist>
+          <p class="field-error" id="create-address-err" hidden></p>
+          <p class="loc-status" id="loc-status" aria-live="polite"></p>
+        </div>
+        <!-- Paso 2 -->
+        <div class="cstep" data-step="2" hidden>
+          <fieldset><legend class="h4">¿Qué tipo de situación quieres reportar?</legend>
+            <div class="type-pick">
+              <label class="type-option"><input type="radio" name="ctype" value="incidente"><span><span class="mk mk-incidente" aria-hidden="true"><svg><use href="#i-circle-alert"/></svg></span>Incidente de seguridad</span></label>
+              <label class="type-option"><input type="radio" name="ctype" value="peligro"><span><span class="mk mk-peligro tri" aria-hidden="true"><svg><use href="#i-triangle-alert"/></svg></span>Peligro físico</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="ccat-fieldset" hidden><legend class="field-label">Categoría</legend>
+            <div class="chip-group" id="ccat-group"></div>
+          </fieldset>
+          <p class="field-error" id="ctype-err" hidden></p>
+          <div id="when-block" hidden>
+            <label class="switch"><input type="checkbox" id="occurred-before" role="switch"><span class="track" aria-hidden="true"></span> Ocurrió antes de ahora</label>
+            <div class="row-2" id="when-fields" hidden>
+              <div><label for="occ-date" class="field-label">Fecha</label><input type="date" id="occ-date" class="field"></div>
+              <div><label for="occ-time" class="field-label">Hora</label><input type="time" id="occ-time" class="field"></div>
+            </div>
+            <p class="field-error" id="when-err" hidden></p>
+          </div>
+        </div>
+        <!-- Paso 3 -->
+        <div class="cstep" data-step="3" hidden>
+          <label for="create-desc" class="field-label">Descripción <span class="hint">(opcional)</span></label>
+          <p class="hint" id="desc-help">Describe solo lo que observaste. Ejemplo: "El poste frente al paradero no enciende desde ayer en la noche". Evita calificar zonas o personas.</p>
+          <textarea id="create-desc" class="field" rows="4" maxlength="280" aria-describedby="desc-help desc-count desc-warn"></textarea>
+          <p class="counter" id="desc-count" aria-live="polite">0/280</p>
+          <p class="warn" id="desc-warn" hidden role="status"></p>
+          <div class="summary-box" id="create-summary"></div>
+          <p class="notice"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Tu reporte se publicará sin mostrar tu nombre. Recuerda que no reemplaza una denuncia formal.</p>
+        </div>
+      </form>
+      <div class="panel-foot">
+        <button type="button" class="btn btn-secondary" id="create-back"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg> Atrás</button>
+        <button type="button" class="btn btn-primary" id="create-next">Continuar <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Mis recorridos (HU-11, HU-43, HU-44) -->
+    <div class="panel panel-left panel-wide" id="routes-panel" role="dialog" aria-modal="false" aria-labelledby="routes-title" hidden>
+      <div class="panel-head"><h3 id="routes-title">Mis recorridos</h3>
+        <button type="button" class="icon-btn" data-close-panel aria-label="Cerrar mis recorridos"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="panel-body" id="routes-body"></div>
+    </div>
+
+    <!-- Mis reportes (HU-12) -->
+    <div class="panel panel-left" id="myreports-panel" role="dialog" aria-modal="false" aria-labelledby="myreports-title" hidden>
+      <div class="panel-head"><h3 id="myreports-title">Mis reportes</h3>
+        <button type="button" class="icon-btn" data-close-panel aria-label="Cerrar mis reportes"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="panel-body"><ul class="report-list" id="myreports-list"></ul></div>
+    </div>
+
+    <!-- Alertas (HU-39) -->
+    <div class="panel panel-left" id="alerts-panel" role="dialog" aria-modal="false" aria-labelledby="alerts-title" hidden>
+      <div class="panel-head"><h3 id="alerts-title">Alertas</h3>
+        <button type="button" class="icon-btn" data-close-panel aria-label="Cerrar alertas"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="panel-body"><p class="hint">Te avisamos cuando se publica un reporte a menos de 100 m de tus recorridos guardados.</p><ul class="report-list" id="alerts-list"></ul></div>
+    </div>
+
+    <button type="button" class="fab" data-action="create-report" aria-label="Reportar: crear un reporte"><svg class="ic ic-24" aria-hidden="true"><use href="#i-plus"/></svg><span>Reportar</span></button>
+  </div>
+</section>
+
+<!-- ============ USO RESPONSABLE (HU-04) ============ -->
+<section class="section" id="uso-responsable" aria-labelledby="ur-title">
+  <div class="container">
+    <div class="responsible">
+      <span class="mk mk-peligro mk-lg tri" aria-hidden="true"><svg><use href="#i-triangle-alert"/></svg></span>
+      <div>
+        <h2 id="ur-title">Uso responsable de la información</h2>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Los reportes son aportes de la comunidad y no hechos verificados.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> La ausencia de reportes no garantiza la seguridad de una zona.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-landmark"/></svg> Para realizar una denuncia formal, acude a la comisaría más cercana o comunícate con la Policía Nacional del Perú al 105.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS FRECUENTES (HU-05) ============ -->
+<section class="section section-alt" id="preguntas" aria-labelledby="faq-title">
+  <div class="container narrow">
+    <h2 id="faq-title" class="section-title">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿AlertaBarrio tiene algún costo?</summary><p>No. Consultar, reportar y confirmar situaciones es gratuito.</p></details>
+      <details><summary>¿Cómo se usa mi ubicación?</summary><p>Tu ubicación solo se usa para mostrarte los reportes cercanos y proponer la ubicación de un nuevo reporte. No se comparte con otros usuarios y puedes buscar una dirección si prefieres no darla.</p></details>
+      <details><summary>¿Los reportes están verificados?</summary><p>No. Son aportes de la comunidad. Por eso mostramos la fecha, el estado y cuántas personas confirmaron cada reporte, para que puedas evaluar la información.</p></details>
+      <details><summary>¿Puedo usarla sin crear una cuenta?</summary><p>Sí. El mapa y el detalle de los reportes están disponibles sin cuenta. Solo necesitas una cuenta para publicar o confirmar reportes.</p></details>
+      <details><summary>¿Qué hago si un reporte es falso u ofensivo?</summary><p>Abre el detalle del reporte y selecciona "Reportar contenido". Si tres personas distintas lo señalan, el reporte se oculta hasta ser revisado.</p></details>
+      <details><summary>¿Qué significa "Por confirmar"?</summary><p>Es un peligro físico que nadie ha confirmado en los últimos siete días. Puede seguir presente o no, por eso te pedimos confirmarlo si pasas por ahí.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO (HU-06) ============ -->
+<section class="contact" id="contacto" aria-labelledby="ct-title">
+  <div class="container contact-grid">
+    <div>
+      <h2 id="ct-title">¿Representas a una junta vecinal?</h2>
+      <p>Escríbenos para conocer cómo usar AlertaBarrio en tu comunidad.</p>
+    </div>
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="row-2">
+        <div><label for="ct-name" class="field-label">Nombre completo</label>
+          <input id="ct-name" class="field" autocomplete="name" required aria-describedby="ct-name-err"><p class="field-error" id="ct-name-err" hidden></p></div>
+        <div><label for="ct-email" class="field-label">Correo electrónico</label>
+          <input id="ct-email" type="email" class="field" autocomplete="email" placeholder="nombre@correo.com" required aria-describedby="ct-email-err"><p class="field-error" id="ct-email-err" hidden></p></div>
+      </div>
+      <label for="ct-msg" class="field-label">Mensaje</label>
+      <textarea id="ct-msg" class="field" rows="3" required aria-describedby="ct-msg-err"></textarea>
+      <p class="field-error" id="ct-msg-err" hidden></p>
+      <button type="submit" class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> Enviar</button>
+      <p class="form-success" id="ct-success" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand brand-light" href="#inicio"><img src="assets/img/isotipo.svg" alt="" width="22" height="26"><span><strong>Alerta</strong>Barrio</span></a>
+    <nav aria-label="Enlaces del pie de página"><a href="#uso-responsable">Uso responsable</a> · <a href="#preguntas">Preguntas frecuentes</a> · <a href="#contacto">Contacto</a></nav>
+    <p>© 2026 AlertaBarrio · Proyecto académico UPC</p>
+  </div>
+</footer>
+
+<!-- ============ MODALES DE CUENTA (HU-07 a HU-10) ============ -->
+<div class="modal-backdrop" id="modal-backdrop" hidden></div>
+
+<div class="modal" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+  <div class="modal-head"><h2 id="login-title">Iniciar sesión</h2>
+    <button type="button" class="icon-btn" data-close-modal aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="auth-reason" id="login-reason" hidden></p>
+  <form id="login-form" novalidate>
+    <label for="login-email" class="field-label">Correo electrónico</label>
+    <input id="login-email" type="email" class="field" autocomplete="email" aria-describedby="login-err">
+    <label for="login-pass" class="field-label">Contraseña</label>
+    <input id="login-pass" type="password" class="field" autocomplete="current-password" aria-describedby="login-err">
+    <label class="check"><input type="checkbox" id="login-remember" checked> Mantener la sesión iniciada en este dispositivo</label>
+    <p class="field-error" id="login-err" role="alert" hidden></p>
+    <button type="submit" class="btn btn-primary btn-block">Iniciar sesión</button>
+  </form>
+  <p class="modal-links"><button type="button" class="link" data-open="recover">¿Olvidaste tu contraseña?</button></p>
+  <p class="modal-links">¿No tienes cuenta? <button type="button" class="link" data-open="register">Crear cuenta</button></p>
+  <p class="hint demo-hint">Cuenta de prueba: <strong>demo@alertabarrio.pe</strong> / <strong>Barrio2026</strong></p>
+</div>
+
+<div class="modal" id="modal-register" role="dialog" aria-modal="true" aria-labelledby="register-title" hidden>
+  <div class="modal-head"><h2 id="register-title">Crear cuenta</h2>
+    <button type="button" class="icon-btn" data-close-modal aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="auth-reason" id="register-reason" hidden></p>
+  <form id="register-form" novalidate>
+    <label for="reg-name" class="field-label">Nombre</label>
+    <input id="reg-name" class="field" autocomplete="name" aria-describedby="reg-name-err"><p class="field-error" id="reg-name-err" hidden></p>
+    <label for="reg-email" class="field-label">Correo electrónico</label>
+    <input id="reg-email" type="email" class="field" autocomplete="email" aria-describedby="reg-email-err"><p class="field-error" id="reg-email-err" hidden></p>
+    <label for="reg-pass" class="field-label">Contraseña</label>
+    <input id="reg-pass" type="password" class="field" autocomplete="new-password" aria-describedby="reg-pass-help reg-pass-err">
+    <p class="hint" id="reg-pass-help">Usa al menos 8 caracteres.</p><p class="field-error" id="reg-pass-err" hidden></p>
+    <label class="check"><input type="checkbox" id="reg-terms" aria-describedby="reg-terms-err"> Acepto los términos de uso y el uso responsable de la información</label>
+    <p class="field-error" id="reg-terms-err" hidden></p>
+    <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+  </form>
+  <p class="modal-links">¿Ya tienes cuenta? <button type="button" class="link" data-open="login">Iniciar sesión</button></p>
+</div>
+
+<div class="modal" id="modal-recover" role="dialog" aria-modal="true" aria-labelledby="recover-title" hidden>
+  <div class="modal-head"><h2 id="recover-title">Recuperar contraseña</h2>
+    <button type="button" class="icon-btn" data-close-modal aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <form id="recover-form" novalidate>
+    <label for="rec-email" class="field-label">Correo electrónico de tu cuenta</label>
+    <input id="rec-email" type="email" class="field" autocomplete="email" aria-describedby="rec-err"><p class="field-error" id="rec-err" hidden></p>
+    <button type="submit" class="btn btn-primary btn-block">Enviar enlace</button>
+    <p class="form-success" id="rec-success" role="status" hidden></p>
+  </form>
+  <p class="modal-links"><button type="button" class="link" data-open="login">Volver a iniciar sesión</button></p>
+</div>
+
+<div class="modal" id="modal-flag" role="dialog" aria-modal="true" aria-labelledby="flag-title" hidden>
+  <div class="modal-head"><h2 id="flag-title">Reportar contenido</h2>
+    <button type="button" class="icon-btn" data-close-modal aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <form id="flag-form" novalidate>
+    <fieldset><legend>¿Por qué quieres reportar este contenido?</legend>
+      <label class="radio"><input type="radio" name="reason" value="falsa"> Información falsa</label>
+      <label class="radio"><input type="radio" name="reason" value="ofensiva"> Contenido ofensivo o discriminatorio</label>
+      <label class="radio"><input type="radio" name="reason" value="datos"> Expone datos personales</label>
+      <label class="radio"><input type="radio" name="reason" value="duplicado"> Reporte duplicado</label>
+    </fieldset>
+    <p class="field-error" id="flag-err" hidden></p>
+    <button type="submit" class="btn btn-primary btn-block">Enviar</button>
+  </form>
+</div>
+
+<div class="toast-area" id="toast-area" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
