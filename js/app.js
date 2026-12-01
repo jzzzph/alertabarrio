@@ -173,22 +173,36 @@
   const view = { cx: 800, cy: 500, scale: 1 };
   let minScale = 0.5, selectedId = null, userPos = null, searchPin = null, routeLine = null, pickMode = false, pickPos = null;
 
+  function parkLabel(p) {
+    const words = p.name.split(" "), lines = [];
+    words.forEach((w) => { const l = lines[lines.length - 1]; if (l && (l + " " + w).length <= 16) lines[lines.length - 1] = l + " " + w; else lines.push(w); });
+    const x = p.x + p.w / 2, y = p.y + p.h / 2;
+    return `<text class="map-label park" x="${x}" y="${y}" text-anchor="middle" fill="#1F7A5A">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? "1.2em" : (-(lines.length - 1) * 0.6 + 0.35) + "em"}">${esc(l)}</tspan>`).join("")}</text>`;
+  }
   function buildMapSvg() {
-    const parts = [`<rect x="-400" y="-400" width="${MAP_W + 800}" height="${MAP_H + 800}" fill="#E4E1F0"/>`];
-    // Calles secundarias (cuadrícula)
-    for (let x = 40; x < MAP_W; x += 90) parts.push(`<line x1="${x}" y1="-400" x2="${x + 12}" y2="${MAP_H + 400}" stroke="#fff" stroke-width="9"/>`);
-    for (let y = 40; y < MAP_H; y += 90) parts.push(`<line x1="-400" y1="${y + 6}" x2="${MAP_W + 400}" y2="${y}" stroke="#fff" stroke-width="9"/>`);
+    // Fondo = calles secundarias; encima, manzanas con esquinas redondeadas
+    const parts = [`<rect x="-400" y="-400" width="${MAP_W + 800}" height="${MAP_H + 800}" fill="#F7F6FB"/>`];
+    const G = 90, gap = 11;
+    for (let x = -50 - 5 * G; x < MAP_W + 6 * G; x += G) {
+      for (let y = -50 - 5 * G; y < MAP_H + 6 * G; y += G) {
+        const k = Math.round((x + 50) / G) * 7 + Math.round((y + 50) / G) * 3;
+        const shade = k % 5 === 0 ? "#E5E1F0" : "#EAE7F4";
+        parts.push(`<rect x="${x + gap / 2}" y="${y + gap / 2}" width="${G - gap}" height="${G - gap}" rx="9" fill="${shade}"/>`);
+      }
+    }
     // Parques
-    PARKS.forEach((p) => parts.push(`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10" fill="#D3EDE2"/><text x="${p.x + p.w / 2}" y="${p.y + p.h / 2}" text-anchor="middle" font-size="15" fill="#1F7A5A" font-family="Inter" font-weight="600">${esc(p.name)}</text>`));
-    // Avenidas
-    STREETS.forEach((s) => parts.push(`<line x1="${s.from[0]}" y1="${s.from[1]}" x2="${s.to[0]}" y2="${s.to[1]}" stroke="#CFC9E6" stroke-width="${s.w + 4}"/><line x1="${s.from[0]}" y1="${s.from[1]}" x2="${s.to[0]}" y2="${s.to[1]}" stroke="#fff" stroke-width="${s.w}"/>`));
-    // Nombres de calles
+    PARKS.forEach((p) => parts.push(`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="16" fill="#CDEBDD" stroke="#B5DFCB" stroke-width="2"/>${parkLabel(p)}`));
+    // Avenidas: borde suave y calzada blanca con extremos redondeados
+    const ext = (s) => { const dx = s.to[0] - s.from[0], dy = s.to[1] - s.from[1], L = Math.hypot(dx, dy), e = 500 / L; return [s.from[0] - dx * e, s.from[1] - dy * e, s.to[0] + dx * e, s.to[1] + dy * e]; };
+    STREETS.forEach((s) => { const [a, b, c, d] = ext(s); parts.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#D8D3E8" stroke-width="${s.w + 5}"/>`); });
+    STREETS.forEach((s) => { const [a, b, c, d] = ext(s); parts.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#FFFFFF" stroke-width="${s.w}"/>`); });
+    // Nombres de calles (tamaño constante en pantalla, ver --k en renderMap)
     STREETS.forEach((s, i) => {
       const t = i % 2 ? 0.22 : 0.68;
       const x = s.from[0] + (s.to[0] - s.from[0]) * t, y = s.from[1] + (s.to[1] - s.from[1]) * t;
       let ang = Math.atan2(s.to[1] - s.from[1], s.to[0] - s.from[0]) * 180 / Math.PI;
       if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
-      parts.push(`<text x="${x}" y="${y}" transform="rotate(${ang} ${x} ${y})" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#5A5280" font-family="Inter" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(s.name)}</text>`);
+      parts.push(`<text class="map-label" x="${x}" y="${y}" transform="rotate(${ang} ${x} ${y})" text-anchor="middle" dominant-baseline="central" fill="#5A5280">${esc(s.name)}</text>`);
     });
     parts.push(`<g id="route-layer"></g>`);
     svg.innerHTML = parts.join("");
@@ -240,6 +254,7 @@
     const { W, H } = canvasSize();
     const vw = W / view.scale, vh = H / view.scale;
     svg.setAttribute("viewBox", `${view.cx - vw / 2} ${view.cy - vh / 2} ${vw} ${vh}`);
+    svg.style.setProperty("--k", (1 / view.scale).toFixed(4));
     // Trazado de recorrido
     const rl = $("#route-layer");
     if (rl) rl.innerHTML = routeLine ? `<polyline points="${routeLine.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="${12 / view.scale + 4}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${routeLine.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#3F2A73" stroke-width="${8 / view.scale + 2}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${routeLine.dashed ? "6 6" : "none"}"/>` : "";
@@ -295,15 +310,18 @@
   let drag = null;
   canvas.addEventListener("pointerdown", (e) => {
     if (e.target.closest(".marker, .cluster, .preview-card")) return;
-    drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy, moved: false };
-    canvas.setPointerCapture(e.pointerId);
+    // En pantallas táctiles un dedo desplaza la página; el mapa se mueve con dos dedos (ver más abajo)
+    const touch = e.pointerType === "touch";
+    drag = { x: e.clientX, y: e.clientY, cx: view.cx, cy: view.cy, moved: false, touch };
+    if (!touch) canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 4) { drag.moved = true; canvas.classList.add("dragging"); hidePreview(); }
-    if (drag.moved) setView(drag.cx - dx / view.scale, drag.cy - dy / view.scale);
+    if (Math.abs(dx) + Math.abs(dy) > (drag.touch ? 10 : 4)) { drag.moved = true; hidePreview(); if (!drag.touch) canvas.classList.add("dragging"); }
+    if (drag.moved && !drag.touch) setView(drag.cx - dx / view.scale, drag.cy - dy / view.scale);
   });
+  canvas.addEventListener("pointercancel", () => { drag = null; canvas.classList.remove("dragging"); });
   canvas.addEventListener("pointerup", (e) => {
     if (!drag) return;
     const wasDrag = drag.moved; drag = null; canvas.classList.remove("dragging");
@@ -312,6 +330,44 @@
       setPick(toMap(e.clientX - rect.left, e.clientY - rect.top), true);
     }
   });
+
+  /* Gestos táctiles cooperativos: un dedo desplaza la página y dos dedos mueven o acercan el mapa */
+  const gestureHint = $("#map-gesture-hint");
+  let pinch = null, hintTimer = null, oneFinger = null;
+  const showGestureHint = () => {
+    if (!gestureHint) return;
+    gestureHint.hidden = false; requestAnimationFrame(() => gestureHint.classList.add("show"));
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { gestureHint.classList.remove("show"); setTimeout(() => { gestureHint.hidden = true; }, 250); }, 1400);
+  };
+  const touchInfo = (t) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (t[0].clientX + t[1].clientX) / 2 - rect.left, my = (t[0].clientY + t[1].clientY) / 2 - rect.top;
+    return { mx, my, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) || 1 };
+  };
+  canvas.addEventListener("touchstart", (e) => {
+    if (e.touches.length >= 2) {
+      e.preventDefault(); drag = null; oneFinger = null; hidePreview();
+      const i = touchInfo(e.touches);
+      pinch = { ...i, scale: view.scale, anchor: toMap(i.mx, i.my) };
+    } else if (!e.target.closest(".marker, .cluster")) {
+      oneFinger = { x: e.touches[0].clientX, y: e.touches[0].clientY, shown: false };
+    }
+  }, { passive: false });
+  canvas.addEventListener("touchmove", (e) => {
+    if (pinch && e.touches.length >= 2) {
+      e.preventDefault();
+      const i = touchInfo(e.touches), { W, H } = canvasSize();
+      const ns = Math.min(Math.max(pinch.scale * i.d / pinch.d, minScale), 3.2);
+      view.scale = ns;
+      setView(pinch.anchor[0] - (i.mx - W / 2) / ns, pinch.anchor[1] - (i.my - H / 2) / ns);
+    } else if (oneFinger && !oneFinger.shown && !pickMode) {
+      const t = e.touches[0];
+      if (Math.abs(t.clientX - oneFinger.x) + Math.abs(t.clientY - oneFinger.y) > 24) { oneFinger.shown = true; showGestureHint(); }
+    }
+  }, { passive: false });
+  canvas.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; if (!e.touches.length) oneFinger = null; });
+  canvas.addEventListener("touchcancel", () => { pinch = null; oneFinger = null; });
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
     const rect = canvas.getBoundingClientRect();

@@ -40,6 +40,17 @@
   --header-h: 72px;
   --focus: 0 0 0 3px #fff, 0 0 0 6px var(--primary);
 }
+/* Triángulos de peligro con esquinas redondeadas, borde blanco y contorno oscuro fino
+   (mismo tratamiento que los círculos de incidentes) */
+:root {
+  --tri-hazard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%232B2150' stroke='%232B2150' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%23fff' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%23E8A317' stroke='%23E8A317' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tri-solved: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%232B2150' stroke='%232B2150' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%23fff' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%231F7A5A' stroke='%231F7A5A' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tri-pending: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%232B2150' stroke='%232B2150' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%23fff' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%23D9D5E8' stroke='%23D9D5E8' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tri-hazard-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%23E8A317' stroke='%23E8A317' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tri-solved-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%231F7A5A' stroke='%231F7A5A' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --tri-pending-flat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M24 6 L42.5 38 H5.5 Z' fill='%23D9D5E8' stroke='%23D9D5E8' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 8px); -webkit-text-size-adjust: 100%; }
@@ -115,18 +126,18 @@ button { cursor: pointer; }
 .hero-note .ic { color: var(--solved); }
 .hero-map { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden;
   background:
-    linear-gradient(90deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%),
-    linear-gradient(8deg, transparent 52%, #fff 52%, #fff 57%, transparent 57%),
-    repeating-linear-gradient(90deg, #E4E1F0 0 54px, #fff 54px 62px),
-    repeating-linear-gradient(0deg, transparent 0 54px, #fff 54px 62px);
-  background-color: #E4E1F0; }
+    linear-gradient(90deg, transparent calc(47% - 2px), #D8D3E8 calc(47% - 2px), #D8D3E8 47%, #fff 47%, #fff 53%, #D8D3E8 53%, #D8D3E8 calc(53% + 2px), transparent calc(53% + 2px)),
+    linear-gradient(8deg, transparent calc(52% - 2px), #D8D3E8 calc(52% - 2px), #D8D3E8 52%, #fff 52%, #fff 57%, #D8D3E8 57%, #D8D3E8 calc(57% + 2px), transparent calc(57% + 2px)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23F7F6FB'/%3E%3Crect x='4' y='4' width='52' height='52' rx='7' fill='%23E8E5F3'/%3E%3C/svg%3E") 0 0 / 60px 60px;
+  background-color: #F7F6FB; }
 .hero-card { position: absolute; left: 30%; top: 26%; background: #fff; border-radius: var(--r-md); padding: .875rem 1rem; box-shadow: var(--shadow); display: grid; gap: .25rem; min-width: 220px; z-index: 2; }
 .hero-card small { color: var(--text-2); }
 .hm { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; color: #fff; }
 .hm svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.hm-peligro { background: var(--hazard); color: var(--night); clip-path: polygon(50% 4%, 98% 94%, 2% 94%); padding-top: 10px; }
-.hm-incidente { background: var(--incident); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--night); }
-.hm-cluster { background: var(--primary); border-radius: 50%; font-weight: 700; border: 3px solid #fff; }
+.hm-peligro { background: var(--tri-hazard) center / 100% 100% no-repeat; color: var(--night); width: 50px; height: 46px; padding-top: 12px; filter: drop-shadow(0 2px 3px rgba(43,33,80,.25)); }
+.hm-peligro svg { width: 18px; height: 18px; }
+.hm-incidente { background: var(--incident); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--night), 0 3px 8px rgba(43,33,80,.25); }
+.hm-cluster { background: var(--primary); border-radius: 50%; font-weight: 700; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--night), 0 3px 8px rgba(43,33,80,.25); }
 .hm-1 { left: 22%; top: 20%; } .hm-2 { left: 16%; top: 66%; } .hm-3 { right: 10%; top: 70%; } .hm-4 { right: 18%; top: 12%; }
 
 /* ---------- Secciones ---------- */
@@ -158,8 +169,10 @@ button { cursor: pointer; }
 .mk-lg { width: 48px; height: 48px; } .mk-lg svg { width: 22px; height: 22px; }
 .mk-incidente { background: var(--incident); color: #fff; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--night); }
 .mk-peligro { background: var(--hazard); color: var(--night); }
-.mk.tri { clip-path: polygon(50% 3%, 99% 95%, 1% 95%); padding-top: 9px; }
-.mk-lg.tri { padding-top: 13px; }
+.mk-peligro.tri { background: var(--tri-hazard) center / 100% 100% no-repeat; width: 40px; height: 37px; padding-top: 10px; }
+.mk-peligro.tri svg { width: 15px; height: 15px; }
+.mk-lg.tri { width: 52px; height: 48px; padding-top: 14px; }
+.mk-lg.tri svg { width: 19px; height: 19px; }
 
 /* Etiquetas */
 .tags { display: flex; flex-wrap: wrap; gap: .375rem; }
@@ -242,7 +255,7 @@ legend { font-weight: 600; color: var(--text-2); margin-bottom: .5rem; padding: 
    ========================================================= */
 .map-section { background: var(--bg); border-block: 1px solid var(--border); }
 .map-app { position: relative; height: calc(100vh - var(--header-h)); min-height: 620px; max-height: 920px; overflow: hidden; }
-.map-canvas { position: absolute; inset: 0; background: #E4E1F0; touch-action: none; cursor: grab; overflow: hidden; }
+.map-canvas { position: absolute; inset: 0; background: #F4F3F8; touch-action: none; cursor: grab; overflow: hidden; }
 .map-canvas.dragging { cursor: grabbing; }
 .map-canvas.picking { cursor: crosshair; }
 .map-canvas:focus-visible { box-shadow: inset 0 0 0 4px var(--primary); border-radius: 0; }
@@ -252,15 +265,13 @@ legend { font-weight: 600; color: var(--text-2); margin-bottom: .5rem; padding: 
 .marker { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; border: 0; padding: 0; background: transparent; display: grid; place-items: center; width: 48px; height: 48px; }
 .marker .shape { display: grid; place-items: center; width: 40px; height: 40px; transition: transform .12s; }
 .marker svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.marker.incidente .shape { background: var(--incident); color: #fff; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--night); }
-.marker.peligro .shape { position: relative; color: var(--night); }
-.marker.peligro .shape::before { content: ""; position: absolute; inset: -4px -5px -2px; background: var(--night); clip-path: polygon(50% 0, 100% 96%, 0 96%); }
-.marker.peligro .shape::after { content: ""; position: absolute; inset: -1px -2px 1px; background: var(--hazard); clip-path: polygon(50% 3%, 98% 94%, 2% 94%); }
-.marker.peligro svg { position: relative; z-index: 1; margin-top: 10px; width: 16px; height: 16px; }
-.marker.peligro.st-solucionado .shape::after { background: var(--solved); }
+.marker.incidente .shape { background: var(--incident); color: #fff; border-radius: 50%; width: 36px; height: 36px; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--night), 0 3px 6px 4px rgba(43,33,80,.18); }
+.marker.peligro .shape { position: relative; color: var(--night); width: 46px; height: 42px; background: var(--tri-hazard) center / 100% 100% no-repeat; filter: drop-shadow(0 2px 3px rgba(43,33,80,.25)); }
+.marker.peligro svg { position: relative; z-index: 1; margin-top: 11px; width: 16px; height: 16px; }
+.marker.peligro.st-solucionado .shape { background-image: var(--tri-solved); }
 .marker.peligro.st-solucionado { color: #fff; }
 .marker.peligro.st-solucionado svg { color: #fff; }
-.marker.peligro.st-por_confirmar .shape::after { background: #D9D5E8; }
+.marker.peligro.st-por_confirmar .shape { background-image: var(--tri-pending); }
 .marker.old .shape { opacity: .55; filter: grayscale(.7); }
 .marker.old.incidente .shape { box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px var(--control); outline: 2px dashed var(--control); outline-offset: 6px; }
 .marker .badge { position: absolute; z-index: 2; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
@@ -315,11 +326,11 @@ span.chip.chip-on { background: var(--mint); border-color: var(--mint); }
 .legend-note { font-size: .8125rem; color: var(--text-2); margin: 0; }
 .lg { width: 20px; height: 20px; flex: none; display: inline-block; }
 .lg-incidente { background: var(--incident); border-radius: 50%; }
-.lg-peligro { background: var(--hazard); clip-path: polygon(50% 2%, 100% 96%, 0 96%); }
+.lg-peligro { background: var(--tri-hazard-flat) center / 100% 100% no-repeat; width: 22px; }
 .lg-recent { width: 12px; height: 12px; margin: 4px; background: var(--accent); border-radius: 50%; }
 .lg-old { border: 2px dashed var(--control); border-radius: 50%; background: #E9E7F0; }
-.lg-pc { background: #D9D5E8; clip-path: polygon(50% 2%, 100% 96%, 0 96%); }
-.lg-sol { background: var(--solved); clip-path: polygon(50% 2%, 100% 96%, 0 96%); }
+.lg-pc { background: var(--tri-pending) center / 100% 100% no-repeat; width: 22px; }
+.lg-sol { background: var(--tri-solved-flat) center / 100% 100% no-repeat; width: 22px; }
 
 .preview-card { position: absolute; z-index: 6; width: 300px; background: #fff; border-radius: var(--r-md); padding: 1rem; box-shadow: var(--shadow); pointer-events: auto; }
 .preview-card h4 { font-size: 1.125rem; margin: .5rem 0 .25rem; }
@@ -497,7 +508,37 @@ span.chip.chip-on { background: var(--mint); border-color: var(--mint); }
   #create-panel .panel-head { padding-top: .75rem; }
   #create-panel .stepper { margin-top: 0; }
 }
-.report-item .mk { align-self: center; height: 36px; }
+.report-item .mk { align-self: center; }
 
 /* Aviso de proyecto académico en los formularios de cuenta */
 .academic-note { background: var(--hazard-soft); border-left: 4px solid var(--hazard); border-radius: 8px; padding: .625rem .875rem; font-size: .875rem; margin: .25rem 0 .75rem; }
+
+/* Etiquetas del mapa con tamaño constante en pantalla */
+.map-label { font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: calc(12px * var(--k, 1)); paint-order: stroke; stroke: #fff; stroke-width: calc(4px * var(--k, 1)); stroke-linejoin: round; pointer-events: none; }
+.map-label.park { font-size: calc(11.5px * var(--k, 1)); stroke: #CDEBDD; }
+
+/* Gestos táctiles: un dedo desplaza la página y dos dedos mueven el mapa */
+@media (pointer: coarse) {
+  .map-canvas { touch-action: pan-x pan-y; cursor: default; }
+}
+.map-gesture-hint { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(43, 33, 80, .45); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.map-gesture-hint.show { opacity: 1; }
+.map-gesture-hint span { display: inline-flex; align-items: center; gap: .5rem; color: #fff; font-weight: 600; font-size: 1.0625rem; text-align: center; padding: 0 1.5rem; }
+
+/* Héroe en celular: la viñeta se ubica a un costado, junto al marcador que describe */
+@media (max-width: 720px) {
+  .hero-card { left: auto; right: 4%; top: auto; bottom: 5%; min-width: 0; width: 64%; max-width: 250px; padding: .625rem .75rem; border-radius: 14px; }
+  .hero-card .tag { font-size: .75rem; padding: .1875rem .5rem; }
+  .hero-card .tag .ic { width: .875rem; height: .875rem; }
+  .hero-card strong { font-size: .9375rem; }
+  .hero-card small { font-size: .75rem; }
+  .hero-card::before { content: ""; position: absolute; top: -7px; left: 22px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); border-radius: 2px; }
+  .hm { width: 38px; height: 38px; }
+  .hm svg { width: 17px; height: 17px; }
+  .hm-peligro { width: 44px; height: 40px; padding-top: 11px; }
+  .hm-peligro svg { width: 16px; height: 16px; }
+  .hm-1 { left: auto; right: 54%; top: 28%; }
+  .hm-2 { left: 9%; top: 16%; }
+  .hm-3 { right: auto; left: 10%; top: 70%; }
+  .hm-4 { right: 10%; top: 10%; }
+}
