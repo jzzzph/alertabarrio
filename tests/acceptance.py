@@ -663,6 +663,6 @@ with sync_playwright() as p:
 
     b.close()
 
-json.dump(results, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(results, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 ok = sum(r["estado"] == "Cumple" for r in results)
 print(f"\nTOTAL {len(results)} pruebas, {ok} cumplen, {len(results) - ok} no cumplen")
