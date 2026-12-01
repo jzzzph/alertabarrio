@@ -509,6 +509,158 @@ with sync_playwright() as p:
     check("Accesibilidad", "Teclado", "Navegar el mapa solo con teclado", "Marcadores operables con teclado", t)
     ctx.close()
 
+    # ---------------- Flujos excepcionales (escenario 3 de cada HU core) ----------------
+    GEO_OUT = {"latitude": -12.1210, "longitude": -77.0300}   # Miraflores, fuera de la zona piloto
+    ctx, pg = fresh(b, vp={"width": 320, "height": 640})
+    def t():
+        ov = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        assert ov <= 0 and pg.locator("#hero-title").is_visible() and pg.locator("#cta-start").is_visible()
+        return f"En 320 px se ven el título, la descripción y el botón Comenzar; desplazamiento horizontal: {ov} px"
+    check("HU-01", "Esc. 3 (excepcional)", "Abrir la landing page en un celular de 320 px", "Contenido principal visible sin desplazamiento horizontal", t)
+    ctx.close()
+
+    ctx, pg = fresh(b); to_map(pg)
+    def t():
+        pg.click("#btn-filters"); pg.uncheck("#filters-form input[name=type][value=incidente]"); pg.uncheck("#filters-form input[name=type][value=peligro]"); pg.wait_for_timeout(100)
+        n = pg.locator("#filter-result-count").inner_text(); zoom_all(pg)
+        assert n == "0" and pg.locator(".marker").count() == 0
+        pg.click("#clear-filters")
+        return "Al desmarcar ambos tipos no se muestran marcadores y el botón indica \"Ver 0 reportes\""
+    check("HU-34", "Esc. 3 (excepcional)", "Desmarcar los dos tipos de reporte", "Mapa sin reportes y botón con 0 reportes", t)
+    def t():
+        pg.locator("#filters-form label", has_text="Últimos 30 días").click()
+        pg.locator("#filters-form label.chip-check", has_text="Noche").click(); pg.locator("#filters-form label.chip-check", has_text="Madrugada").click()
+        pg.click("#apply-filters"); ids = visible_ids(pg)
+        slots = set(pg.evaluate("ids => ids.map(id => AlertaBarrio.slotOf(AlertaBarrio.db().reports.find(r => r.id === id).occurredAt))", ids))
+        assert slots <= {"noche", "madrugada"}
+        pg.click("#btn-filters"); pg.click("#clear-filters"); pg.click("#apply-filters")
+        return f"Con Noche y Madrugada se muestran {len(ids)} reportes, todos de esas franjas ({sorted(slots)})"
+    check("HU-36", "Esc. 3 (excepcional)", "Seleccionar dos franjas a la vez", "Reportes de cualquiera de las dos franjas", t)
+    def t():
+        pg.click("#btn-filters")
+        for v in ["activo", "por_confirmar", "solucionado"]: pg.uncheck(f"#filters-form input[name=status][value={v}]")
+        pg.click("#apply-filters"); ids = visible_ids(pg)
+        types = set(pg.evaluate("ids => ids.map(id => AlertaBarrio.db().reports.find(r => r.id === id).category)", ids))
+        assert ids and all(c in ("robo", "intento_robo", "agresion", "acoso") for c in types)
+        pg.click("#btn-filters"); pg.click("#clear-filters"); pg.click("#apply-filters")
+        return f"Sin estados seleccionados se ocultan los peligros y quedan {len(ids)} incidentes visibles"
+    check("HU-37", "Esc. 3 (excepcional)", "Desmarcar todos los estados", "Peligros ocultos e incidentes visibles", t)
+    def t():
+        pg.fill("#search-input", "jesus maria"); pg.wait_for_timeout(150)
+        txt = pg.locator("#search-results").inner_text(); assert "Jesús María" in txt
+        pg.keyboard.press("Escape")
+        return "Al escribir \"jesus maria\" sin tildes se sugiere \"Jesús María\""
+    check("HU-18", "Esc. 3 (excepcional)", "Buscar un lugar sin tildes", "El buscador reconoce el lugar", t)
+    def t():
+        open_report(pg, "R-114")
+        line = pg.locator("#state-line").inner_text(); assert "Estado actualizado el" in line and "Sin confirmaciones" in pg.locator("#confirm-box").inner_text()
+        pg.click("#detail-panel [data-close-panel]")
+        return f"R-114, sin confirmaciones, muestra su fecha de publicación como última actualización ({line})"
+    check("HU-27", "Esc. 3 (excepcional)", "Abrir un peligro sin confirmaciones", "Fecha de publicación como última actualización", t)
+    def t():
+        open_report(pg, "R-113")
+        tags = pg.locator("#detail-tags").inner_text(); box = pg.locator("#confirm-box").inner_text()
+        assert "Por confirmar" in tags and "1 confirmación" in box and "13 días" in box
+        pg.click("#detail-panel [data-close-panel]")
+        return "R-113, con su última confirmación hace 13 días, aparece Por confirmar e indica los días transcurridos"
+    check("HU-30", "Esc. 3 (excepcional)", "Abrir un peligro cuya última confirmación tiene más de 7 días", "Estado Por confirmar con días transcurridos", t)
+    def t():
+        open_report(pg, "R-104")
+        assert pg.locator("#btn-still").count() == 0 and "vuelve a presentarse" in pg.locator("#detail-body").inner_text()
+        pg.click("#detail-panel [data-close-panel]")
+        return "En el peligro solucionado R-104 no aparece Sigue presente y se sugiere crear un nuevo reporte"
+    check("HU-28", "Esc. 3 (excepcional)", "Abrir un peligro solucionado", "Sin botón Sigue presente y con sugerencia", t)
+    def t():
+        pg.evaluate("document.querySelector('[data-panel=mis-recorridos]').click()"); pg.wait_for_timeout(200)
+        pg.fill("#walk-o", "Campo de Marte"); pg.fill("#walk-d", "Campo de Marte"); pg.click("#walk-form button[type=submit]")
+        e = pg.locator("#walk-err").inner_text(); assert "distintos" in e
+        pg.click("#routes-panel [data-close-panel]")
+        return f"Con el mismo origen y destino no se traza el tramo: '{e}'"
+    check("HU-44", "Esc. 3 (excepcional)", "Elegir el mismo lugar como origen y destino", "Se indica que deben ser distintos", t)
+    def t():
+        open_report(pg, "R-101"); pg.click("#btn-still"); pg.wait_for_timeout(150)
+        login(pg); pg.wait_for_timeout(300)
+        assert pg.locator("#detail-panel").is_visible() and "Poste apagado" in pg.locator("#detail-title").inner_text()
+        return "Tras iniciar sesión desde la solicitud, la página vuelve al detalle del reporte para completar la acción"
+    check("HU-10", "Esc. 3 (excepcional)", "Iniciar sesión desde la solicitud al confirmar", "Regresa al detalle del reporte", t)
+    def t():
+        pg.click("#detail-panel [data-close-panel]"); open_report(pg, "R-103")
+        pg.click("#btn-solved"); pg.wait_for_timeout(150)
+        assert "Activo" in pg.locator("#detail-tags").inner_text()
+        pg.click("#btn-solved"); pg.wait_for_timeout(150)
+        assert "Ya indicaste que este peligro fue solucionado" in pg.locator("#toast-area").inner_text() and "Activo" in pg.locator("#detail-tags").inner_text()
+        return "Una segunda indicación del mismo usuario no se registra y se le informa"
+    check("HU-29", "Esc. 3 (excepcional)", "Indicar dos veces que un peligro fue solucionado", "No se registra la indicación repetida", t)
+    pg.click("#detail-panel [data-close-panel]")
+    def t():
+        open_report(pg, "R-102"); pg.click("#btn-seen"); pg.wait_for_timeout(150); pg.click("#btn-seen"); pg.wait_for_timeout(150)
+        assert "Ya indicaste que presenciaste este incidente" in pg.locator("#toast-area").inner_text()
+        pg.click("#detail-panel [data-close-panel]")
+        return "Una segunda confirmación de \"Yo también lo vi\" muestra que ya fue registrada"
+    check("HU-31", "Esc. 3 (excepcional)", "Confirmar dos veces el mismo incidente", "Se indica que ya registró su confirmación", t)
+    def t():
+        open_report(pg, "R-115")
+        for _ in range(2):
+            pg.click("#btn-flag"); pg.wait_for_timeout(150)
+            if pg.locator("#modal-flag").is_visible():
+                pg.check("#flag-form input[value=ofensiva]"); pg.click("#flag-form button[type=submit]"); pg.wait_for_timeout(200)
+        assert "Ya reportaste este contenido" in pg.locator("#toast-area").inner_text()
+        pg.click("#detail-panel [data-close-panel]")
+        return "Al intentar reportar otra vez el mismo contenido se indica que ya se registró el señalamiento"
+    check("HU-26", "Esc. 3 (excepcional)", "Reportar dos veces el mismo contenido", "Se indica que ya registró su señalamiento", t)
+    def t():
+        pg.locator(".header-actions [data-action=create-report]").click(); pg.wait_for_timeout(700)
+        pg.click("#create-next"); pg.check("input[name=ctype][value=incidente]"); pg.locator("#ccat-group label:has(input[value=robo])").click()
+        pg.locator("label.switch", has_text="Ocurrió antes").click()
+        y = time.strftime("%Y-%m-%d", time.localtime(time.time() + 2 * 86400)); pg.fill("#occ-date", y); pg.fill("#occ-time", "10:00")
+        pg.click("#create-next")
+        e = pg.locator("#when-err").inner_text(); assert "posteriores al momento actual" in e
+        return f"Con una fecha futura no se puede continuar: '{e}'"
+    check("HU-20", "Esc. 3 (excepcional)", "Indicar una fecha futura para el hecho", "No se acepta la fecha", t)
+    def t():
+        pg.locator("label.switch", has_text="Ocurrió antes").click(); pg.click("#create-next"); pg.wait_for_timeout(150)
+        assert "Confirmación" in pg.locator("#stepper li.current").inner_text()
+        pg.click("#create-back"); pg.wait_for_timeout(150)
+        kept = pg.is_checked("#ccat-group input[value=robo]") and pg.is_checked("input[name=ctype][value=incidente]")
+        assert "Categoría" in pg.locator("#stepper li.current").inner_text() and kept
+        pg.keyboard.press("Escape")
+        return "Desde el paso 3, Atrás vuelve al paso 2 con el tipo y la categoría ya seleccionados"
+    check("HU-22", "Esc. 3 (excepcional)", "Volver del paso de confirmación al anterior", "Se conservan los datos ingresados", t)
+    def t():
+        pg.evaluate("document.querySelector('[data-panel=mis-recorridos]').click()"); pg.wait_for_timeout(200)
+        pg.locator(".route-card", has_text="Casa - Trabajo").locator("[data-route-view]").click(); pg.wait_for_timeout(250)
+        items = pg.eval_on_selector_all("#routes-body [data-open-report]", "els => els.map(e => e.dataset.openReport)")
+        assert "R-104" not in items
+        pg.click("#routes-panel [data-close-panel]")
+        return "El peligro solucionado R-104, a 20 m del recorrido, no se cuenta en el resumen"
+    check("HU-43", "Esc. 3 (excepcional)", "Ver el resumen de un recorrido con un peligro solucionado cerca", "El solucionado no se cuenta como activo", t)
+    ctx.close()
+
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, geolocation=GEO_OUT, permissions=["geolocation"], locale="es-PE")
+    pg = ctx.new_page(); pg.goto(URL + "?reset=1"); pg.wait_for_timeout(300); to_map(pg)
+    def t():
+        pg.click("#btn-locate"); pg.wait_for_timeout(600)
+        txt = pg.locator("#toast-area").inner_text(); assert "fuera de la zona piloto" in txt and pg.locator(".user-dot").count() == 1
+        return "Con una ubicación en Miraflores se muestra un punto de referencia y se informa que está fuera de la zona piloto"
+    check("HU-13", "Esc. 3 (excepcional)", "Centrar el mapa con una ubicación fuera de la zona", "Punto de referencia y aviso al usuario", t)
+    def t():
+        login(pg); pg.locator(".header-actions [data-action=create-report]").click(); pg.wait_for_timeout(900)
+        st = pg.locator("#loc-status").inner_text(); assert "fuera de la zona piloto" in st and pg.locator("#pick-pin").count() == 1
+        pg.keyboard.press("Escape")
+        return f"Al crear un reporte fuera de la zona se coloca un punto de referencia: '{st[:70]}...'"
+    check("HU-23", "Esc. 3 (excepcional)", "Crear un reporte con la ubicación fuera de la zona", "Marcador de referencia ajustable", t)
+    ctx.close()
+
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, geolocation={"latitude": -12.0635, "longitude": -77.0605}, permissions=["geolocation"], locale="es-PE")
+    pg = ctx.new_page(); pg.goto(URL + "?reset=1"); pg.wait_for_timeout(300); to_map(pg)
+    def t():
+        pg.click("#btn-near"); pg.wait_for_timeout(800)
+        txt = pg.locator("#report-list").inner_text(); assert "No hay reportes" in txt and "no garantiza" in txt
+        return "En un punto sin reportes cercanos se indica que no hay reportes y que esto no garantiza la seguridad"
+    check("HU-48", "Esc. 3 (excepcional)", "Usar Cerca de mí en un punto sin reportes", "Mensaje de zona sin reportes y uso responsable", t)
+    check("HU-04", "Esc. 3 (excepcional)", "Consultar una zona sin reportes", "Recordatorio de que la ausencia de reportes no garantiza seguridad", lambda: (pg.locator("#report-list").inner_text().find("no garantiza") >= 0 or (_ for _ in ()).throw(AssertionError("sin mensaje"))) and "La lista vacía recuerda que la ausencia de reportes no garantiza que la zona sea segura")
+    ctx.close()
+
     b.close()
 
 json.dump(results, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json"), "w"), ensure_ascii=False, indent=1)
